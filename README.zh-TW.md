@@ -19,11 +19,7 @@
 
 App 使用自己的 source tree 與 PowerShell 建置工具。
 
-從此 App 目錄執行選用的命令列入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+在 CS+ 以 CC-RL 開啟此 App 工程，選擇 `DefaultBuild`，再執行 **Build / Rebuild**。
 
 - CS+ CC-RL 建置使用既有 Windows PowerShell 5.1／.NET hooks。Pre-build 產生 metadata／vectors，post-build 驗證實際 linked bytes 並輸出 packaged image／report。
 - App code 從 0x2200 開始，table 位於 0x2000，metadata 為 0x2100..0x21FF。容量為 0x3DC00，最後 1 KiB 保留。
@@ -61,11 +57,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 
 ## 專案配置與獨立建置
 
-此專案包含自己的來源碼、設定 header 與建置工具，不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。可在 CS+ 執行 Rebuild，或使用以下本地 PowerShell 入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- 此專案包含自己的來源碼、設定 header 與建置工具。
+- 不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。
+- 資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。
+- 在 CS+ 開啟工程，選擇 `DefaultBuild`，再執行 **Build / Rebuild**。既有工程 hooks 會自動執行。
 
 | 位置 | 責任 |
 | --- | --- |
